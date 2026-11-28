@@ -31,8 +31,8 @@ def main():
     web_html = SOURCE.read_text()
     embedded_html = web_html
     names = sorted(set(re.findall(r'src="assets/([^"]+\.png)"', web_html)))
-    if len(names) != 6:
-        raise RuntimeError(f"Expected six illustrations, found: {names}")
+    if len(names) != 7:
+        raise RuntimeError(f"Expected seven illustrations, found: {names}")
 
     for name in names:
         source = ROOT / "assets" / name
@@ -50,6 +50,20 @@ def main():
         embedded_html = embedded_html.replace(
             f'src="assets/{name}"', f'src="data:image/jpeg;base64,{encoded}"'
         )
+
+    manuscript_name = "original-manuscript.jpg"
+    manuscript_target = OPTIMIZED / manuscript_name
+    subprocess.run([
+        "sips", "-s", "format", "jpeg", "-s", "formatOptions", "88",
+        str(ROOT / "assets" / manuscript_name), "--out", str(manuscript_target),
+    ], check=True, capture_output=True)
+    web_html = web_html.replace(
+        f'src="assets/{manuscript_name}"', f'src="assets/optimized/{manuscript_name}"'
+    )
+    encoded = base64.b64encode(manuscript_target.read_bytes()).decode("ascii")
+    embedded_html = embedded_html.replace(
+        f'src="assets/{manuscript_name}"', f'src="data:image/jpeg;base64,{encoded}"'
+    )
 
     web_html = re.sub(r'(<img\b[^>]*?)\bsrc="', r'\1data-src="', web_html)
     COVER_OUTPUT.write_bytes((OPTIMIZED / "01-cover.jpg").read_bytes())

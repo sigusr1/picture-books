@@ -12,7 +12,7 @@
   <header class="topbar">
     <div class="brand"><span class="brand-mark">越</span><span>美丽的越王城</span></div>
     <div class="top-actions">
-      <span id="pageStatus" class="page-status" aria-live="polite">1 / 8</span>
+      <span id="pageStatus" class="page-status" aria-live="polite">1 / 9</span>
       <button id="printButton" class="icon-button" type="button" aria-label="打印或导出 PDF" title="打印或导出 PDF">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 8V3h10v5M7 17H5a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2M7 14h10v7H7z"/></svg>
       </button>
@@ -96,12 +96,17 @@
 
     <section class="page ending-page" data-page="8" aria-hidden="true">
       <div class="ending-art">
-        <img data-src="assets/optimized/01-cover.jpg" alt="秋日越王城山与湘湖的美丽风景">
+        <img data-src="assets/optimized/07-back-cover.jpg" alt="小学生下山后回望秋日的越王城山">
       </div>
       <div class="ending-content">
         <h2>越王城山风景优美，<br>古迹众多，<br>真让人流连忘返。</h2>
       </div>
       <span class="page-number">08</span>
+    </section>
+
+    <section class="page manuscript-page" data-page="9" aria-hidden="true">
+      <img data-src="assets/optimized/original-manuscript.jpg" alt="作文《美丽的越王城》的手写原稿照片">
+      <span class="page-number">09</span>
     </section>
   </main>
 
@@ -143,25 +148,32 @@
   .icon-button svg, .nav-button svg { width: 17px; height: 17px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
   .stage { position: relative; flex: 1 1 auto; min-height: 0; width: min(1380px, calc(100% - 48px)); margin: 0 auto; border-radius: 5px 14px 14px 5px; box-shadow: 0 24px 60px rgba(46,49,38,.16), 0 2px 6px rgba(46,49,38,.08); background: var(--paper); overflow: hidden; }
   .stage::after { content: ""; position: absolute; z-index: 20; left: 50%; top: 0; bottom: 0; width: 1px; background: linear-gradient(90deg, rgba(43,42,34,.08), rgba(255,255,255,.55), rgba(43,42,34,.04)); pointer-events: none; }
+  .stage:has(.manuscript-page.is-active)::after { display: none; }
   .page { position: absolute; inset: 0; opacity: 0; visibility: hidden; transform: translateX(24px); transition: opacity .5s ease, transform .5s ease, visibility .5s; background: var(--paper); }
   .page.is-active { opacity: 1; visibility: visible; transform: translateX(0); z-index: 2; }
   .page.is-before { transform: translateX(-24px); }
-  .story-page { display: grid; grid-template-columns: 58% 42%; }
-  .story-page.reverse { grid-template-columns: 42% 58%; }
-  .story-page.reverse .art-wrap { order: 2; }
-  .story-page.reverse .text-panel { order: 1; }
-  .art-wrap { position: relative; margin: 0; min-width: 0; overflow: hidden; background: #d9d6c8; }
+  .story-page { display: block; }
+  .art-wrap { position: absolute; inset: 0; margin: 0; min-width: 0; overflow: hidden; background: #d9d6c8; }
   .art-wrap img { width: 100%; height: 100%; object-fit: cover; display: block; }
-  .page[data-page="4"] .art-wrap img { object-position: 28% center; }
   .art-wrap::after { content: ""; position: absolute; inset: 0; box-shadow: inset 0 0 60px rgba(35,46,39,.08); pointer-events: none; }
-  .art-wrap figcaption { position: absolute; z-index: 2; left: 22px; bottom: 20px; padding: 8px 13px; border-radius: 3px; background: rgba(255,250,241,.88); backdrop-filter: blur(8px); color: #49574f; font-size: clamp(10px, .85vw, 13px); letter-spacing: .08em; }
-  .text-panel { position: relative; min-width: 0; display: flex; flex-direction: column; justify-content: center; padding: clamp(30px, 4.2vw, 68px); background-image: radial-gradient(rgba(89,80,57,.06) .65px, transparent .65px); background-size: 7px 7px; }
-  .text-panel::before { content: ""; position: absolute; top: 10%; right: 10%; width: 70px; height: 70px; border: 1px solid rgba(169,73,50,.1); border-radius: 50%; box-shadow: 18px -14px 0 -8px rgba(215,154,70,.1); }
+  .text-panel { position: absolute; z-index: 3; left: clamp(22px, 4vw, 56px); bottom: clamp(24px, 5vh, 52px); width: min(43%, 520px); max-height: 82%; min-width: 0; padding: 0; color: #fff9ed; text-shadow: 0 2px 3px rgba(0,0,0,.85), 0 0 14px rgba(0,0,0,.5); }
+  .text-panel h2, .text-panel > p:not(.eyebrow) { color: inherit; }
+  .page[data-page="2"] .text-panel, .page[data-page="3"] .text-panel, .page[data-page="6"] .text-panel { color: #243b35; text-shadow: 0 1px 2px rgba(255,255,255,.9), 0 0 14px rgba(255,255,255,.65); }
+  .page[data-page="2"] .art-wrap::after { background: linear-gradient(315deg, rgba(255,250,241,.82), rgba(255,250,241,.28) 34%, transparent 62%); }
+  .page[data-page="3"] .art-wrap::after { background: linear-gradient(135deg, rgba(255,250,241,.78), rgba(255,250,241,.2) 36%, transparent 64%); }
+  .page[data-page="4"] .art-wrap::after { background: linear-gradient(315deg, rgba(20,35,28,.78), rgba(20,35,28,.28) 36%, transparent 64%); }
+  .page[data-page="5"] .art-wrap::after { background: linear-gradient(135deg, rgba(20,35,28,.76), rgba(20,35,28,.24) 38%, transparent 66%); }
+  .page[data-page="6"] .art-wrap::after { background: linear-gradient(225deg, rgba(255,250,241,.82), rgba(255,250,241,.25) 38%, transparent 66%); }
+  .page[data-page="2"] .text-panel { left: auto; right: clamp(22px, 4vw, 56px); }
+  .page[data-page="3"] .text-panel, .page[data-page="5"] .text-panel { top: clamp(24px, 5vh, 52px); bottom: auto; }
+  .page[data-page="4"] .text-panel { left: auto; right: clamp(22px, 4vw, 56px); width: min(36%, 440px); }
+  .page[data-page="6"] .text-panel { left: auto; right: clamp(22px, 4vw, 56px); top: clamp(24px, 5vh, 52px); bottom: auto; }
+  .story-page .page-number, .ending-page .page-number { color: rgba(255,255,255,.85); text-shadow: 0 1px 4px rgba(0,0,0,.35); }
   .eyebrow { margin: 0 0 18px; color: var(--vermilion); font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; font-size: clamp(10px, .85vw, 12px); font-weight: 600; letter-spacing: .2em; }
   .eyebrow.light { color: #f4d7a4; }
   h1, h2, p { position: relative; z-index: 1; }
-  h2 { margin: 0 0 clamp(18px, 2.2vw, 32px); color: #293e38; font-size: clamp(25px, 3vw, 46px); font-weight: 700; line-height: 1.3; letter-spacing: .04em; }
-  .text-panel > p:not(.eyebrow) { margin: 0 0 1em; max-width: 30em; color: #46564f; font-size: clamp(13px, 1.25vw, 18px); line-height: 2; text-align: justify; }
+  h2 { margin: 0 0 14px; color: #293e38; font-size: clamp(24px, 2.3vw, 38px); font-weight: 700; line-height: 1.35; letter-spacing: .04em; }
+  .text-panel > p:not(.eyebrow) { margin: 0; max-width: 30em; color: inherit; font-size: clamp(13px, 1.1vw, 16px); line-height: 1.9; text-align: justify; }
   .page-number { position: absolute; right: 24px; bottom: 20px; color: rgba(54,69,60,.42); font: 10px/1 -apple-system, BlinkMacSystemFont, sans-serif; letter-spacing: .12em; }
   .cover-page, .poem-page { color: white; }
   .cover-image, .poem-image { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
@@ -178,10 +190,14 @@
   blockquote { margin: 0; color: #ffdfa3; font-size: clamp(35px, 5.2vw, 76px); font-weight: 700; line-height: 1.55; letter-spacing: .12em; }
   .poem-credit { margin: 18px 0 0; color: rgba(255,255,255,.78); font-size: 13px; letter-spacing: .12em; }
   .light-number { color: rgba(255,255,255,.6); }
-  .ending-page { display: grid; grid-template-columns: 45% 55%; }
-  .ending-art { overflow: hidden; }
+  .ending-page { display: block; }
+  .ending-art { position: absolute; inset: 0; overflow: hidden; }
   .ending-art img { width: 100%; height: 100%; object-fit: cover; }
-  .ending-content { position: relative; min-width: 0; display: flex; flex-direction: column; justify-content: center; padding: clamp(34px, 5.5vw, 84px); }
+  .manuscript-page { background: #f3eee4; }
+  .manuscript-page > img { display: block; width: 100%; height: 100%; padding: clamp(10px, 1.8vw, 24px); object-fit: contain; }
+  .ending-art::after { content: ""; position: absolute; inset: 0; background: linear-gradient(315deg, rgba(20,35,28,.7), rgba(20,35,28,.2) 36%, transparent 64%); pointer-events: none; }
+  .ending-content { position: absolute; z-index: 3; right: clamp(22px, 5vw, 70px); bottom: clamp(24px, 5vh, 52px); width: min(38%, 460px); min-width: 0; padding: 0; color: #fff9ed; text-shadow: 0 2px 3px rgba(0,0,0,.85), 0 0 14px rgba(0,0,0,.5); }
+  .ending-content h2 { color: inherit; }
   .ending-content > p:not(.eyebrow) { margin: 0 0 1em; color: #46564f; font-size: clamp(13px, 1.25vw, 18px); line-height: 2; }
   .ending-mark { display: flex; align-items: center; gap: 14px; margin-top: 20px; padding-top: 20px; border-top: 1px solid var(--line); }
   .ending-mark > span { width: 43px; height: 43px; display: grid; place-items: center; flex: 0 0 auto; background: var(--vermilion); color: #fff7e8; border-radius: 6px; font-size: 24px; }
@@ -204,11 +220,13 @@
     .topbar { height: 54px; }
     .stage { width: calc(100% - 24px); min-height: calc(100dvh - 154px); border-radius: 8px; overflow: hidden; }
     .stage::after { display: none; }
-    .story-page, .story-page.reverse, .ending-page { grid-template-columns: 1fr; grid-template-rows: 48% 52%; }
+    .story-page, .story-page.reverse, .ending-page { display: grid; grid-template-columns: 1fr; grid-template-rows: 56% 44%; }
     .story-page.reverse .art-wrap { order: 1; }
     .story-page.reverse .text-panel { order: 2; }
-    .art-wrap figcaption { left: 14px; bottom: 12px; padding: 6px 9px; }
-    .text-panel, .ending-content { justify-content: flex-start; padding: 24px 26px 30px; overflow: auto; }
+    .art-wrap, .ending-art { position: relative; inset: auto; }
+    .art-wrap::after, .ending-art::after { background: none; }
+    .page[data-page="2"] .art-wrap img { object-position: 25% center; }
+    .text-panel, .page[data-page="3"] .text-panel, .page[data-page="4"] .text-panel, .page[data-page="6"] .text-panel, .ending-content { position: relative; inset: auto; width: auto; max-height: none; padding: 24px 26px 30px; transform: none; color: var(--ink); text-shadow: none; border: 0; border-radius: 0; background: var(--paper); box-shadow: none; backdrop-filter: none; overflow: auto; }
     .eyebrow { margin-bottom: 9px; }
     h2 { margin-bottom: 12px; font-size: clamp(23px, 6.5vw, 32px); line-height: 1.25; }
     h2 br { display: none; }
@@ -222,6 +240,7 @@
     blockquote { font-size: clamp(32px, 10vw, 52px); }
     .poem-overlay { background: rgba(20,40,36,.57); }
     .ending-art { min-height: 0; }
+    .ending-art img { object-position: 12% center; }
     .ending-content { padding-top: 20px; }
     .ending-mark { margin-top: 5px; padding-top: 12px; }
     .navigation { padding-top: 10px; }

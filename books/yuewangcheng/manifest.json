@@ -14,7 +14,7 @@
     },
     {
       "file": "assets/02-mountain-city.png",
-      "url": "https://done.cdn.alibabadesign.com/2026/11/27/0a33ce83-350c-402e-9b7a-3ed8979df9e3/r2md-9c046fb2-2f8a-4392-a622-83d66bc5d8f4.png",
+      "url": "https://done.cdn.alibabadesign.com/2026/11/28/97fcf3cb-29c1-43b5-a9e7-93d5ab6a6da6/r2md-52a54f2f-a80d-4a03-ace9-75eeec26f65e.png",
       "realSceneReferences": [
         "https://hznews.hangzhou.com.cn/wghz/images/2023-06/29/189d0164-bfda-43be-b47c-10fff9572ad9.jpg",
         "https://hznews.hangzhou.com.cn/wghz/images/2023-06/29/6cafd055-fa5b-4bbb-a446-3e93d0849915.jpg"
@@ -44,11 +44,19 @@
     },
     {
       "file": "assets/06-summit-view.png",
-      "url": "https://done.cdn.alibabadesign.com/2026/11/27/60f7c2fb-e0e6-4455-9bd6-56b61a890a39/r2md-0ba05fe7-d476-42c5-b920-d86b4de6fa76.png",
+      "url": "https://done.cdn.alibabadesign.com/2026/11/28/92b2e977-66b4-4845-a542-fc6cbd3bcbb9/r2md-d66cfef5-76dd-4079-9d66-f87e9bfce2f4.png",
       "realSceneReferences": [
         "https://5b0988e595225.cdn.sohucs.com/a_auto,c_cut,x_0,y_0,w_800,h_600/images/20190113/1c22769058914d4ea289a6407962d809.jpeg",
         "https://5b0988e595225.cdn.sohucs.com/a_auto,c_cut,x_0,y_0,w_800,h_600/images/20190113/e279c24d5c0b42fcb1fb3d7539cef467.jpeg",
         "https://meizi-chao-pub.8531.cn/1992784020243673102_1280px.jpg?width=1280&height=960"
+      ]
+    },
+    {
+      "file": "assets/07-back-cover.png",
+      "url": "https://done.cdn.alibabadesign.com/2026/11/28/307230aa-b09f-427a-b824-1aa63e657987/r2md-41d5d1e9-1c54-4d12-9e8b-7ac93b6e750d.png",
+      "realSceneReferences": [
+        "https://5b0988e595225.cdn.sohucs.com/a_auto,c_cut,x_0,y_0,w_800,h_600/images/20190113/5c57d391c0544816b2c6af7133a56061.jpeg",
+        "https://hznews.hangzhou.com.cn/wghz/images/2023-06/29/6cafd055-fa5b-4bbb-a446-3e93d0849915.jpg"
       ]
     }
   ]
