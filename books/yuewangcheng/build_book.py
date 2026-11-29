@@ -38,35 +38,56 @@ def main():
         source = ROOT / "assets" / name
         if not source.exists():
             raise FileNotFoundError(source)
-        target = OPTIMIZED / f"{Path(name).stem}.jpg"
+        stem = Path(name).stem
+        target = OPTIMIZED / f"{stem}.webp"
+        mobile_target = OPTIMIZED / f"{stem}-900.webp"
         subprocess.run([
-            "sips", "-s", "format", "jpeg", "-s", "formatOptions", "88",
-            str(source), "--out", str(target),
+            "cwebp", "-quiet", "-q", "82", "-m", "6",
+            str(source), "-o", str(target),
+        ], check=True, capture_output=True)
+        subprocess.run([
+            "cwebp", "-quiet", "-q", "80", "-m", "6", "-resize", "900", "0",
+            str(source), "-o", str(mobile_target),
         ], check=True, capture_output=True)
         web_html = web_html.replace(
-            f'src="assets/{name}"', f'src="assets/optimized/{target.name}"'
+            f'src="assets/{name}"',
+            f'src="assets/optimized/{target.name}" '
+            f'data-srcset="assets/optimized/{mobile_target.name} 900w, '
+            f'assets/optimized/{target.name} 1672w"'
         )
         encoded = base64.b64encode(target.read_bytes()).decode("ascii")
         embedded_html = embedded_html.replace(
-            f'src="assets/{name}"', f'src="data:image/jpeg;base64,{encoded}"'
+            f'src="assets/{name}"', f'src="data:image/webp;base64,{encoded}"'
         )
 
     manuscript_name = "original-manuscript.jpg"
-    manuscript_target = OPTIMIZED / manuscript_name
+    manuscript_stem = Path(manuscript_name).stem
+    manuscript_target = OPTIMIZED / f"{manuscript_stem}.webp"
+    manuscript_mobile_target = OPTIMIZED / f"{manuscript_stem}-900.webp"
     subprocess.run([
-        "sips", "-s", "format", "jpeg", "-s", "formatOptions", "88",
-        str(ROOT / "assets" / manuscript_name), "--out", str(manuscript_target),
+        "cwebp", "-quiet", "-q", "90", "-m", "6",
+        str(ROOT / "assets" / manuscript_name), "-o", str(manuscript_target),
+    ], check=True, capture_output=True)
+    subprocess.run([
+        "cwebp", "-quiet", "-q", "88", "-m", "6", "-resize", "900", "0",
+        str(ROOT / "assets" / manuscript_name), "-o", str(manuscript_mobile_target),
     ], check=True, capture_output=True)
     web_html = web_html.replace(
-        f'src="assets/{manuscript_name}"', f'src="assets/optimized/{manuscript_name}"'
+        f'src="assets/{manuscript_name}"',
+        f'src="assets/optimized/{manuscript_target.name}" '
+        f'data-srcset="assets/optimized/{manuscript_mobile_target.name} 900w, '
+        f'assets/optimized/{manuscript_target.name} 1280w"'
     )
     encoded = base64.b64encode(manuscript_target.read_bytes()).decode("ascii")
     embedded_html = embedded_html.replace(
-        f'src="assets/{manuscript_name}"', f'src="data:image/jpeg;base64,{encoded}"'
+        f'src="assets/{manuscript_name}"', f'src="data:image/webp;base64,{encoded}"'
     )
 
     web_html = re.sub(r'(<img\b[^>]*?)\bsrc="', r'\1data-src="', web_html)
-    COVER_OUTPUT.write_bytes((OPTIMIZED / "01-cover.jpg").read_bytes())
+    subprocess.run([
+        "sips", "-Z", "900", "-s", "format", "jpeg", "-s", "formatOptions", "82",
+        str(ROOT / "assets" / "01-cover.png"), "--out", str(COVER_OUTPUT),
+    ], check=True, capture_output=True)
     unresolved = re.findall(r'(?:src|href)="(?!data:|#)([^"]+)"', embedded_html)
     if unresolved:
         raise RuntimeError(f"Unresolved external assets: {unresolved}")

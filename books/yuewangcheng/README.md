@@ -14,13 +14,13 @@
 
 ## 文件
 
-- `index.html`：轻量在线版，引用书内 JPEG 图片，避免一次下载整个内嵌文件。
+- `index.html`：轻量在线版，引用书内 WebP 图片，避免一次下载整个内嵌文件。
 - `offline.html`：自包含离线版，七幅插画均已内嵌。
 - `cover.jpg`：书架首页使用的封面。
 - `book.source.html`：绘本排版源文件。
 - `book.fragment.html`：内嵌插画的 body-only 版本，用于交互式预览。
 - `assets/`：GPT-Image-2.6 Sunburst 生成的七幅原始插画，以及作文手写原稿照片。
-- `assets/optimized/`：在线版引用、离线版内嵌的高质量 JPEG 图片。
+- `assets/optimized/`：在线版引用、离线版内嵌的高质量 WebP 图片。
 - `manifest.json`：插画模型、生成结果与逐图实景参考链接。
 - `verify_text.py`：逐页比对原作文，任何正文增删改都会使检查失败。
 - `build_book.py`：先运行原文校验，再生成在线版、离线版、预览片段和书架封面。
@@ -39,3 +39,5 @@
 cd /Users/huo/work/picture-books/books/yuewangcheng
 python3 build_book.py
 ```
+
+构建依赖本机 `cwebp`（生成在线及离线 WebP）和 `sips`（生成书架封面）。

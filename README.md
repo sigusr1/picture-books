@@ -1,6 +1,6 @@
 # 绘本书架
 
-一个可持续添加新书的静态绘本网站。仓库使用 GitHub Pages 托管，每本书有独立阅读链接，也可下载 PDF。
+一个可持续添加新书的静态绘本网站。仓库使用 GitHub Pages 托管，每本书有独立阅读链接，PDF 可按书目配置。
 
 - 书架首页：https://blog.coderhuo.tech/picture-books/
 - 《美丽的越王城》：https://blog.coderhuo.tech/picture-books/books/yuewangcheng/
@@ -9,12 +9,12 @@
 
 | 绘本 | 页数 | 阅读 | PDF |
 |---|---:|---|---|
-| 美丽的越王城 | 8 | `books/yuewangcheng/` | `books/yuewangcheng/美丽的越王城.pdf` |
+| 美丽的越王城 | 9 | `books/yuewangcheng/` | — |
 
 ## 添加下一本绘本
 
 1. 新建 `books/<英文短名>/`，放入在线版 `index.html` 和书架封面 `cover.jpg`；图片使用书内相对路径，可另放自包含的 `offline.html` 与 PDF。
-2. 在 `catalog.json` 的 `books` 数组增加书名、短名、简介、页数、封面和 PDF 文件名。
+2. 在 `catalog.json` 的 `books` 数组增加书名、短名、简介、页数和封面；需要 PDF 时再配置文件名。
 3. 在仓库根目录运行 `python3 build_site.py`，脚本会验证书目文件并重新生成书架首页。
 4. 检查书架和新书页面后，再提交、推送更新。
 
