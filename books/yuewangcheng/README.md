@@ -4,7 +4,7 @@
 
 ## 阅读
 
-在线阅读：https://blog.coderhuo.tech/picture-books/books/yuewangcheng/
+在线阅读：https://picture-books.coderhuo.tech/books/yuewangcheng/
 
 也可打开本目录的 `offline.html` 离线阅读。点击左右按钮或使用键盘方向键翻页；手机端支持左右滑动。
 

@@ -2,8 +2,8 @@
 
 一个可持续添加新书的静态绘本网站。仓库使用 GitHub Pages 托管，每本书有独立阅读链接，PDF 可按书目配置。
 
-- 书架首页：https://blog.coderhuo.tech/picture-books/
-- 《美丽的越王城》：https://blog.coderhuo.tech/picture-books/books/yuewangcheng/
+- 书架首页：https://picture-books.coderhuo.tech/
+- 《美丽的越王城》：https://picture-books.coderhuo.tech/books/yuewangcheng/
 
 ## 当前书目
 
