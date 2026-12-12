@@ -88,7 +88,12 @@ def main():
         "sips", "-Z", "900", "-s", "format", "jpeg", "-s", "formatOptions", "82",
         str(ROOT / "assets" / "01-cover.png"), "--out", str(COVER_OUTPUT),
     ], check=True, capture_output=True)
-    unresolved = re.findall(r'(?:src|href)="(?!data:|#)([^"]+)"', embedded_html)
+    # 离线版不内嵌 PDF（十余 MB），下载链接指向线上同名文件
+    embedded_html = embedded_html.replace(
+        'href="美丽的越王城.pdf"',
+        'href="https://picture-books.coderhuo.tech/books/yuewangcheng/美丽的越王城.pdf"',
+    )
+    unresolved = re.findall(r'(?:src|href)="(?!data:|#|https://)([^"]+)"', embedded_html)
     if unresolved:
         raise RuntimeError(f"Unresolved external assets: {unresolved}")
     WEB_OUTPUT.write_text(document(web_html))
