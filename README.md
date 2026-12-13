@@ -1,6 +1,6 @@
-# 绘本书架
+# 书架
 
-一个可持续添加新书的静态绘本网站。仓库使用 GitHub Pages 托管，每本书有独立阅读链接，PDF 可按书目配置。
+一个可持续添加新内容的静态书架网站：绘本与朗读视频。仓库使用 GitHub Pages 托管，每本书、每条朗读有独立链接，PDF 可按书目配置。
 
 - 书架首页：https://picture-books.coderhuo.tech/
 - 《美丽的越王城》：https://picture-books.coderhuo.tech/books/yuewangcheng/
@@ -10,6 +10,18 @@
 | 绘本 | 页数 | 阅读 | PDF |
 |---|---:|---|---|
 | 美丽的越王城 | 9 | `books/yuewangcheng/` | — |
+
+## 当前朗读
+
+| 朗读 | 时长 | 页面 |
+|---|---|---|
+| 树叶是大自然的舞者 | 30 秒 | `reading/daziran-fangxie/` |
+
+## 添加下一条朗读
+
+1. 新建 `reading/<英文短名>/`，放入 `index.html`、视频 mp4、播放封面 `poster.jpg` 与书架封面 `cover.jpg`（纯竖帧）；可选整页淡背景 `bg-page.jpg`。
+2. 在 `catalog.json` 的 `readings` 数组增加 slug、标题、副题、简介、时长与日期。
+3. 运行 `python3 build_site.py`，重建书架首页与朗读目录页 `reading/index.html`。
 
 ## 添加下一本绘本
 

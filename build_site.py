@@ -73,7 +73,7 @@ def main():
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f3eee3">
-  <meta name="description" content="可以在线阅读、打印和下载的绘本书架。">
+  <meta name="description" content="可以在线阅读、打印和下载的绘本与朗读。">
   <title>$title</title>
   <style>
     * { box-sizing: border-box; }
@@ -106,9 +106,9 @@ def main():
 </head>
 <body>
   <header>
-    <p class="kicker">PICTURE BOOKS</p>
+    <p class="kicker">BOOKS &amp; READINGS</p>
     <h1>$title</h1>
-    <p class="intro">把值得记住的风景与故事，做成可以在线阅读、打印和分享的绘本。</p>
+    <p class="intro">把值得记住的风景与故事做成绘本，把孩子的朗读留在视频与文字里。</p>
     <div class="shelf-line"></div>
   </header>
   <main>
@@ -116,12 +116,12 @@ def main():
     <div class="grid">$cards
     </div>
   </main>
-  <footer>更多绘本，正在路上。</footer>
+  <footer>更多绘本与朗读，正在路上。</footer>
 </body>
 </html>
 """)
     output = template.substitute(
-        title=html.escape(catalog.get("title", "绘本书架")),
+        title=html.escape(catalog.get("title", "书架")),
         count=count,
         cards=cards,
     )
@@ -161,7 +161,7 @@ def main():
     <ul>
 $rows
     </ul>
-    <footer><a href="../">← 返回绘本书架</a></footer>
+    <footer><a href="../">← 返回书架</a></footer>
   </main>
 </body>
 </html>
