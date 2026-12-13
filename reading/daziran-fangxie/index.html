@@ -12,7 +12,8 @@
     main { width: min(720px, calc(100% - 40px)); margin: 0 auto; padding: clamp(40px, 7vw, 72px) 0 56px; }
     .kicker { margin: 0; color: #a94d35; font: 600 12px/1.5 -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; letter-spacing: .22em; }
     h1 { margin: 12px 0 14px; font-size: clamp(30px, 5.4vw, 44px); line-height: 1.25; letter-spacing: .06em; }
-    .intro { margin: 0 0 34px; color: #68766d; font-size: 15px; line-height: 1.9; }
+    .hero { margin: 0 0 34px; padding: clamp(28px, 5vw, 48px) clamp(22px, 4vw, 40px); border-radius: 18px; background: linear-gradient(180deg, rgba(255, 250, 240, .18) 0%, rgba(255, 250, 240, .42) 62%, rgba(238, 232, 220, .94) 100%), url("bg.jpg") center / cover no-repeat; box-shadow: 0 12px 35px rgba(48, 49, 38, .08); }
+    .intro { margin: 0; color: #68766d; font-size: 15px; line-height: 1.9; }
     .video-wrap { display: flex; justify-content: center; }
     video { width: min(340px, 100%); aspect-ratio: 9 / 16; border-radius: 14px; background: #000; box-shadow: 0 18px 40px rgba(38, 61, 56, .22); }
     h2 { margin: 44px 0 16px; font-size: 20px; letter-spacing: .1em; color: #a94d35; }
@@ -25,9 +26,11 @@
 </head>
 <body>
   <main>
-    <p class="kicker">朗读 · 2026-12-05</p>
-    <h1>树叶是大自然的舞者</h1>
-    <p class="intro">部编版三年级上册《大自然的声音》仿写小练笔。下面是孩子的朗读视频，以及从视频中转写出的文字。</p>
+    <header class="hero">
+      <p class="kicker">朗读 · 2026-12-05</p>
+      <h1>树叶是大自然的舞者</h1>
+      <p class="intro">部编版三年级上册《大自然的声音》仿写小练笔。下面是孩子的朗读视频，以及从视频中转写出的文字。</p>
+    </header>
     <div class="video-wrap">
       <video controls preload="metadata" playsinline poster="poster.jpg" src="daziran-fangxie.mp4"></video>
     </div>
