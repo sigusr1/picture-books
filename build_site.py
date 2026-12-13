@@ -38,22 +38,23 @@ def book_card(book):
 
 
 def reading_card(entry):
-    directory = ROOT / "reading"
+    slug = quote(entry["slug"], safe="")
+    directory = ROOT / "reading" / entry["slug"]
     cover = entry.get("cover", "cover.jpg")
     required = [directory / "index.html", directory / cover]
     missing = [str(path.relative_to(ROOT)) for path in required if not path.exists()]
     if missing:
-        raise FileNotFoundError(f"reading: missing {', '.join(missing)}")
+        raise FileNotFoundError(f"{entry['slug']}: missing {', '.join(missing)}")
     title = html.escape(entry["title"])
     return f"""
       <article class="book-card">
-        <a class="cover-link" href="reading/" aria-label="观看朗读《{title}》">
-          <img src="reading/{quote(cover)}" alt="《{title}》朗读封面" loading="lazy">
+        <a class="cover-link" href="reading/{slug}/" aria-label="观看朗读《{title}》">
+          <img src="reading/{slug}/{quote(cover)}" alt="《{title}》朗读封面" loading="lazy">
           <span class="read-badge">观看朗读 →</span>
         </a>
         <div class="book-info">
           <p class="subtitle">{html.escape(entry.get('subtitle', ''))}</p>
-          <h2><a href="reading/">{title}</a></h2>
+          <h2><a href="reading/{slug}/">{title}</a></h2>
           <p class="description">{html.escape(entry.get('description', ''))}</p>
           <div class="meta"><span>{html.escape(entry.get('duration', ''))}</span><span>{html.escape(entry.get('date', ''))}</span></div>
         </div>
@@ -124,6 +125,49 @@ def main():
         cards=cards,
     )
     (ROOT / "index.html").write_text(output)
+    rows = "\n".join(
+        f'      <li><span class="date">{html.escape(r.get("date", ""))}</span><a href="{quote(r["slug"], safe="")}/">{html.escape(r["title"])}</a></li>'
+        for r in readings
+    ) or '      <li class="empty">还没有朗读条目。</li>'
+    reading_index = Template("""<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f3eee3">
+  <title>朗读</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; min-height: 100vh; color: #263d38; background: radial-gradient(circle at 8% 0%, #fffaf0, transparent 35%), #eee8dc; font-family: "Songti SC", "STSong", serif; }
+    main { width: min(720px, calc(100% - 40px)); margin: 0 auto; padding: clamp(40px, 7vw, 72px) 0 56px; }
+    .kicker { margin: 0; color: #a94d35; font: 600 12px/1.5 -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; letter-spacing: .22em; }
+    h1 { margin: 12px 0 30px; font-size: clamp(30px, 5.4vw, 44px); letter-spacing: .06em; }
+    ul { list-style: none; margin: 0; padding: 0; }
+    li { display: flex; align-items: baseline; gap: 18px; padding: 18px 4px; border-bottom: 1px solid rgba(38, 61, 56, .12); }
+    .date { color: #8a9489; font: 12px/1.5 -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; letter-spacing: .08em; }
+    li a { color: #263d38; font-size: 20px; text-decoration: none; }
+    li a:hover { color: #a94d35; }
+    .empty { color: #68766d; font-size: 15px; }
+    footer { margin-top: 44px; font-size: 14px; }
+    footer a { color: #a94d35; text-decoration: none; }
+    footer a:hover { text-decoration: underline; }
+  </style>
+</head>
+<body>
+  <main>
+    <p class="kicker">READING ALOUD</p>
+    <h1>朗读</h1>
+    <ul>
+$rows
+    </ul>
+    <footer><a href="../">← 返回绘本书架</a></footer>
+  </main>
+</body>
+</html>
+""").substitute(rows=rows)
+    reading_dir = ROOT / "reading"
+    reading_dir.mkdir(exist_ok=True)
+    (reading_dir / "index.html").write_text(reading_index)
     print(f"Built bookshelf with {len(books)} book(s) and {len(readings)} reading(s): {ROOT / 'index.html'}")
 
 

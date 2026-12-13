@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f3eee3">
+  <meta name="description" content="《大自然的声音》仿写朗读视频与语音转写文字。">
+  <title>树叶是大自然的舞者 · 朗读</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; min-height: 100vh; color: #263d38; background: radial-gradient(circle at 8% 0%, #fffaf0, transparent 35%), #eee8dc; font-family: "Songti SC", "STSong", serif; }
+    main { width: min(720px, calc(100% - 40px)); margin: 0 auto; padding: clamp(40px, 7vw, 72px) 0 56px; }
+    .kicker { margin: 0; color: #a94d35; font: 600 12px/1.5 -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; letter-spacing: .22em; }
+    h1 { margin: 12px 0 14px; font-size: clamp(30px, 5.4vw, 44px); line-height: 1.25; letter-spacing: .06em; }
+    .intro { margin: 0 0 34px; color: #68766d; font-size: 15px; line-height: 1.9; }
+    .video-wrap { display: flex; justify-content: center; }
+    video { width: min(340px, 100%); aspect-ratio: 9 / 16; border-radius: 14px; background: #000; box-shadow: 0 18px 40px rgba(38, 61, 56, .22); }
+    h2 { margin: 44px 0 16px; font-size: 20px; letter-spacing: .1em; color: #a94d35; }
+    .transcript { margin: 0; font-size: 19px; line-height: 2.1; letter-spacing: .02em; }
+    .note { margin: 22px 0 0; color: #8a9489; font-size: 12.5px; line-height: 1.9; font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; }
+    footer { margin-top: 52px; padding-top: 22px; border-top: 1px solid rgba(38, 61, 56, .15); font-size: 14px; }
+    a { color: #a94d35; text-decoration: none; }
+    a:hover { text-decoration: underline; }
+  </style>
+</head>
+<body>
+  <main>
+    <p class="kicker">朗读 · 2026-12-05</p>
+    <h1>树叶是大自然的舞者</h1>
+    <p class="intro">部编版三年级上册《大自然的声音》仿写小练笔。下面是孩子的朗读视频，以及从视频中转写出的文字。</p>
+    <div class="video-wrap">
+      <video controls preload="metadata" playsinline poster="poster.jpg" src="daziran-fangxie.mp4"></video>
+    </div>
+    <h2>转写文字</h2>
+    <p class="transcript">树叶是大自然的舞者，当秋天来临，它便换上黄黄色的衣裳，在在等候台上等待时机。当大风吹起，它们便一个个跳下等候台，在空中翩翩起舞。那优美的舞姿是秋天的艺术家传授给它们的绝技。</p>
+    <p class="note">语音转写：qwen3-asr-flash（2026-12-05），「黄黄色」「在在」两处叠词按识别原样保留；视频由微信导出原片（HEVC）转为 H.264，内容与原片一致。</p>
+    <footer><a href="../../">← 返回绘本书架</a> · <a href="../">全部朗读</a></footer>
+  </main>
+</body>
+</html>
