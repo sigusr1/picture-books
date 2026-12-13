@@ -37,10 +37,35 @@ def book_card(book):
       </article>"""
 
 
+def reading_card(entry):
+    directory = ROOT / "reading"
+    cover = entry.get("cover", "cover.jpg")
+    required = [directory / "index.html", directory / cover]
+    missing = [str(path.relative_to(ROOT)) for path in required if not path.exists()]
+    if missing:
+        raise FileNotFoundError(f"reading: missing {', '.join(missing)}")
+    title = html.escape(entry["title"])
+    return f"""
+      <article class="book-card">
+        <a class="cover-link" href="reading/" aria-label="观看朗读《{title}》">
+          <img src="reading/{quote(cover)}" alt="《{title}》朗读封面" loading="lazy">
+          <span class="read-badge">观看朗读 →</span>
+        </a>
+        <div class="book-info">
+          <p class="subtitle">{html.escape(entry.get('subtitle', ''))}</p>
+          <h2><a href="reading/">{title}</a></h2>
+          <p class="description">{html.escape(entry.get('description', ''))}</p>
+          <div class="meta"><span>{html.escape(entry.get('duration', ''))}</span><span>{html.escape(entry.get('date', ''))}</span></div>
+        </div>
+      </article>"""
+
+
 def main():
     catalog = json.loads((ROOT / "catalog.json").read_text())
     books = catalog["books"]
-    cards = "\n".join(book_card(book) for book in books)
+    readings = catalog.get("readings", [])
+    cards = "\n".join([book_card(book) for book in books] + [reading_card(r) for r in readings])
+    count = f"共 {len(books)} 本绘本 · {len(readings)} 条朗读" if readings else f"共 {len(books)} 本"
     template = Template("""<!doctype html>
 <html lang="zh-CN">
 <head>
@@ -85,7 +110,7 @@ def main():
     <div class="shelf-line"></div>
   </header>
   <main>
-    <p class="book-count">共 $count 本</p>
+    <p class="book-count">$count</p>
     <div class="grid">$cards
     </div>
   </main>
@@ -95,11 +120,11 @@ def main():
 """)
     output = template.substitute(
         title=html.escape(catalog.get("title", "绘本书架")),
-        count=len(books),
+        count=count,
         cards=cards,
     )
     (ROOT / "index.html").write_text(output)
-    print(f"Built bookshelf with {len(books)} book(s): {ROOT / 'index.html'}")
+    print(f"Built bookshelf with {len(books)} book(s) and {len(readings)} reading(s): {ROOT / 'index.html'}")
 
 
 if __name__ == "__main__":
