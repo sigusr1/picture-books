@@ -48,7 +48,7 @@ def reading_card(entry):
     title = html.escape(entry["title"])
     return f"""
       <article class="book-card">
-        <a class="cover-link" href="reading/{slug}/" aria-label="观看朗读《{title}》">
+        <a class="cover-link cover-portrait" href="reading/{slug}/" aria-label="观看朗读《{title}》">
           <img src="reading/{slug}/{quote(cover)}" alt="《{title}》朗读封面" loading="lazy">
           <span class="read-badge">观看朗读 →</span>
         </a>
@@ -85,7 +85,8 @@ def main():
     .intro { margin: 0; color: #68766d; font-size: clamp(14px, 1.6vw, 18px); line-height: 1.9; }
     .shelf-line { height: 1px; margin-top: 34px; background: linear-gradient(90deg, #a94d35 0 90px, rgba(38,61,56,.15) 90px); }
     .book-count { margin: 0 0 22px; color: #778078; font: 12px/1.5 -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; letter-spacing: .12em; }
-    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr)); gap: 28px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr)); gap: 28px; align-items: start; }
+    .cover-link.cover-portrait { aspect-ratio: 3 / 4; }
     .book-card { overflow: hidden; border: 1px solid rgba(45,61,53,.1); border-radius: 14px; background: rgba(255,251,242,.82); box-shadow: 0 12px 35px rgba(48,49,38,.08); }
     .cover-link { position: relative; display: block; aspect-ratio: 16/9; overflow: hidden; background: #d9d6c8; }
     .cover-link img { width: 100%; height: 100%; object-fit: cover; transition: transform .45s ease; }
