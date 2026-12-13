@@ -15,7 +15,9 @@
     .hero { margin: 0 0 34px; }
     .intro { margin: 0; color: #68766d; font-size: 15px; line-height: 1.9; }
     .video-wrap { display: flex; justify-content: center; }
-    video { width: min(340px, 100%); aspect-ratio: 9 / 16; border-radius: 14px; background: #000; box-shadow: 0 18px 40px rgba(38, 61, 56, .22); }
+    .video-mount { width: min(366px, 100%); margin: 0; padding: 12px 12px 10px; border: 1px solid rgba(45, 61, 53, .1); border-radius: 14px; background: rgba(255, 251, 242, .82); box-shadow: 0 12px 35px rgba(48, 49, 38, .08); }
+    video { display: block; width: 100%; aspect-ratio: 9 / 16; border-radius: 8px; }
+    .video-mount figcaption { margin: 10px 2px 0; color: #7b827b; font: 11px/1.4 -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; letter-spacing: .08em; text-align: center; }
     h2 { margin: 44px 0 16px; font-size: 20px; letter-spacing: .1em; color: #a94d35; }
     .transcript { margin: 0; font-size: 19px; line-height: 2.1; letter-spacing: .02em; }
     .note { margin: 22px 0 0; color: #8a9489; font-size: 12.5px; line-height: 1.9; font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; }
@@ -32,7 +34,10 @@
       <p class="intro">部编版三年级上册《大自然的声音》仿写小练笔。下面是孩子的朗读视频，以及从视频中转写出的文字。</p>
     </header>
     <div class="video-wrap">
-      <video controls preload="metadata" playsinline poster="poster.jpg" src="daziran-fangxie.mp4"></video>
+      <figure class="video-mount">
+        <video controls preload="metadata" playsinline poster="poster.jpg" src="daziran-fangxie.mp4"></video>
+        <figcaption>朗读原片 · 30 秒</figcaption>
+      </figure>
     </div>
     <h2>转写文字</h2>
     <p class="transcript">树叶是大自然的舞者，当秋天来临，它便换上黄黄色的衣裳，在在等候台上等待时机。当大风吹起，它们便一个个跳下等候台，在空中翩翩起舞。那优美的舞姿是秋天的艺术家传授给它们的绝技。</p>
